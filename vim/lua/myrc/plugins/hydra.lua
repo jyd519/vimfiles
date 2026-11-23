@@ -173,6 +173,26 @@ return {
         },
       })
 
+      local color_idx = nil
+      local function cycle_colorscheme(dir)
+        local schemes = vim.fn.getcompletion("", "color")
+        if #schemes == 0 then return end
+
+        -- 首次调用或列表变化时，尝试从当前 colors_name 定位
+        if not color_idx or color_idx > #schemes then
+          color_idx = nil
+          local current = vim.g.colors_name or ""
+          for i, name in ipairs(schemes) do
+            if name == current then color_idx = i; break end
+          end
+          color_idx = color_idx or 1
+        end
+
+        color_idx = (color_idx - 1 + dir) % #schemes + 1
+        local target = schemes[color_idx]
+        vim.cmd.colorscheme(target)
+      end
+
       -- Switch colorschemes
       local function toggle_background()
         if vim.o.background == "light" then
@@ -194,10 +214,10 @@ return {
           on_key = function() print(vim.g.colors_name or "", vim.go.background) end,
         },
         heads = {
-          { "<left>", "<cmd>NextCS<cr>", { desc = "←" } },
-          { "<right>", "<cmd>PreviousCS<cr>", { desc = "→" } },
+          { "<left>", function() cycle_colorscheme(1) end, { desc = "←" } },
+          { "<right>", function() cycle_colorscheme(-1) end, { desc = "→" } },
           { "<space>", toggle_background, { desc = "dark/light" } },
-          { "s", function() Snacks.picker.colorschemes() end, { exit = true, desc = "select colorscheme" } },
+          { "s", function() Snacks.picker.colorschemes({ layout = { preset = "select" } }) end, { exit = true, desc = "select colorscheme" } },
           { "q", nil, { exit = true } },
           { "<Esc>", nil, { exit = true } },
         },
