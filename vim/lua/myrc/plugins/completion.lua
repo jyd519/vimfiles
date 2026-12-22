@@ -59,6 +59,7 @@ return {
   {
     "SirVer/ultisnips",
     lazy = true,
+    enabled = vim.g.enabled_plugins.python == 1,
     config = function() vim.keymap.set({ "i", "s" }, "<C-l>", "<C-R>=UltiSnips#ListSnippets()<CR>", { silent = true }) end,
     event = { "BufReadPost", "BufNewFile" },
   },
@@ -278,7 +279,6 @@ return {
             menu = { auto_show = true },
           },
         },
-        fuzzy = { implementation = "rust" },
       })
     end,
   },

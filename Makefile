@@ -28,7 +28,7 @@ full:
 		-x'!vim/lazy/codecompanion.nvim' \
 		-x'!vim/lazy/crates.nvim' \
 		-x'!vim/lazy/mcphub.nvim' \
-		README.md example.vim ./vim >/dev/null 2>&1
+		bin README.md example.vim ./vim >/dev/null 2>&1
 
 
 clean:
